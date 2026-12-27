@@ -292,6 +292,13 @@ summary::-webkit-details-marker { display: none; }
   .sure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin-top: 1.5rem; }
   .sure dd { text-wrap: balance; }
   .sure dt { font: 700 1.25rem/1.4 var(--display); }
+  /* Clin d'œil caché : « mise en production » colle un autocollant sur la page */
+  .sure button { padding: 0; border: 0; background: none; }
+  .prod:hover { text-decoration: underline dotted; text-underline-offset: .25em; }
+  #prod { margin: auto; padding: 0; border: 0; background: none; overflow: visible; rotate: -5deg; opacity: 0; scale: 1.5; transition: opacity .15s, scale .3s var(--out), overlay .3s allow-discrete, display .3s allow-discrete; }
+  #prod:popover-open { opacity: 1; scale: 1; }
+  @starting-style { #prod:popover-open { opacity: 0; scale: 1.5; } }
+  #prod img { display: block; width: auto; height: auto; max-width: min(24rem, 80vw); max-height: 75svh; filter: drop-shadow(0 .5rem .75rem rgb(36 27 21 / .4)); }
 }
 
 /* Compétences : une racine, huit stacks à choisir, un panneau */

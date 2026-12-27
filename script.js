@@ -585,6 +585,7 @@ grip.addEventListener('keydown', (event) => {
 
 function show(view) {
   views.forEach((v) => { v.hidden = v !== view; });
+  $('#prod').hidePopover?.();
   $$('.rail a').forEach((link) => {
     if (link.hash === `#${view.id}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
